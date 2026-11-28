@@ -18,9 +18,7 @@ The final workflow was configured and tested with **SDXL Turbo** for higher-qual
 
 ### Assignment 02 — Logistics Domain Fine-Tuning
 
-Fine-tuned **Qwen 2.5** for logistics-domain instruction following using **LoRA/PEFT, 4-bit quantization, and Unsloth**.
-
-The workflow includes domain-specific dataset preparation, supervised fine-tuning with **Hugging Face TRL SFTTrainer**, inference through a logistics assistant, and evaluation on unseen logistics scenarios.
+Fine-tuned **Qwen2.5-7B-Instruct** with 4-bit QLoRA on 1,800 synthetic logistics cases. On 100 held-out cases, fully correct structured answers increased from **33 to 65**. The assignment includes the runnable notebook, paired predictions and a task-by-task breakdown.
 
 [View Assignment 02](Assignments/Assignment-02/)
 
@@ -35,7 +33,6 @@ The workflow includes domain-specific dataset preparation, supervised fine-tunin
 - 4-bit Quantization
 - Unsloth
 - Hugging Face Transformers
-- Hugging Face TRL
 - PyTorch
 - Domain-specific Fine-Tuning
 - LLM Inference & Evaluation
@@ -54,9 +51,12 @@ Generative-AI-Vision-Internship-IIITH/
 │   │
 │   └── Assignment-02/
 │       ├── Logistics_Domain_LoRA_Fine_Tuning.ipynb
+│       ├── results/
 │       └── README.md
 │
 └── .gitignore
+```
 
 Internship Focus:-
 The internship focuses on applying modern generative AI techniques through hands-on experimentation with image generation pipelines and domain-adapted language models.
+

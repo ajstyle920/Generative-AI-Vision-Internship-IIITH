@@ -1,57 +1,43 @@
-# Assignment 02 — Logistics Domain Fine-Tuning
+# Assignment 02 — Fine-tuning a logistics assistant
 
-## Overview
+Can a small adapter help Qwen interpret shipment records and inventory decisions? On the same 100 held-out synthetic cases, Qwen2.5-7B-Instruct answered both required fields correctly on **33 cases before fine-tuning and 65 after**. Of the 100 cases, 33 became fully correct and one previously correct answer regressed.
 
-Fine-tuned **Qwen2.5-7B** for logistics-domain instruction following using **LoRA/PEFT**, **4-bit quantization**, and **Unsloth** for memory-efficient training.
+[Open the notebook in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb) · [Browse the notebook on GitHub](Logistics_Domain_LoRA_Fine_Tuning.ipynb) · [View the paired predictions](results/predictions.jsonl)
 
-## Workflow
+## What the assistant does
 
-1. Loaded and prepared Qwen2.5-7B using Unsloth with 4-bit quantization.
-2. Configured LoRA adapters across attention and MLP projection layers.
-3. Prepared a logistics-domain instruction dataset with 50 training examples.
-4. Formatted instruction, context, and response pairs with tokenizer-aware preprocessing.
-5. Fine-tuned the model using Hugging Face **TRL SFTTrainer**.
-6. Monitored training runtime and GPU memory utilization.
-7. Ran domain-specific inference and business-scenario tests.
-8. Evaluated the model on 10 unseen logistics scenarios using automated keyword/domain-relevance scoring.
-9. Built an interactive logistics assistant for inference.
-10. Saved the trained LoRA adapter and tokenizer for reuse.
+A dispatcher supplies a record and an operating rule. The assistant returns two decision fields and a short explanation. For example, a shipment promised on February 15 arrived on February 17. The exception log recorded missing documents. Both models correctly identified the paperwork issue and the two-day delay.
 
-## Training Configuration
+## Results
 
-| Parameter | Value |
+| Model | Fully correct | Partly correct | Wrong |
+|---|---:|---:|---:|
+| Original Qwen2.5-7B-Instruct | 33 | 26 | 41 |
+| Same model with the trained adapter | 65 | 15 | 20 |
+
+![Percentage of cases with both required fields correct, by task](results/accuracy_by_task.png)
+
+Each task has ten test cases. Investigation decisions improved from 3/10 to 10/10, reorder decisions from 0/10 to 5/10, and ETA estimates from 0/10 to 2/10. The grader checks the two requested fields in a JSON object. Explanations require separate review. In one reorder case, the tuned model correctly recommended zero units but wrote that 44 × 6 + 40 equals 284. The correct intermediate value is 304. This case earned full field credit and illustrates the limits of the metric.
+
+[Per-task scores](results/accuracy_by_task.csv) · [Grade counts](results/grade_counts.csv)
+
+## Data and training
+
+The notebook generates 2,000 fictional records across shipment delays, arrival variance, reorder quantity, stockout exposure, inventory discrepancies, carrier SLA performance, ETA, routing, investigations and warehouse bottlenecks. A fixed seed produces 1,800 training records, 100 validation records and 100 held-out test records. Each task reserves a question phrasing for testing. Both models receive the same test prompts and greedy decoding settings.
+
+| Setting | Completed run |
 |---|---|
-| Base Model | Qwen2.5-7B |
-| Fine-Tuning | LoRA / PEFT |
-| Quantization | 4-bit |
-| LoRA Rank | 16 |
-| Max Sequence Length | 2048 |
-| Training Examples | 50 |
-| Evaluation Examples | 10 |
-| Epochs | 5 |
-| Max Steps | 30 |
-| Learning Rate | 2e-4 |
-| Optimizer | AdamW 8-bit |
-| GPU | NVIDIA Tesla T4 |
+| Model | Qwen2.5-7B-Instruct, 4-bit |
+| Trainable weights | 40,370,176 adapter parameters across attention and MLP projections |
+| LoRA rank / alpha | 16 / 16 |
+| Objective | Supervised fine-tuning on assistant responses |
+| Training | One epoch, 225 updates, effective batch 8 |
+| Hardware and time | One Tesla T4, 25.6 minutes for training |
+| Peak reserved training memory | 6.414 GiB |
+| Selected checkpoint | Step 225, validation loss 0.01924 |
 
-## Evaluation
+[Run metadata and exact model revision](results/run.json) · [Training and validation log](results/training_log.json)
 
-The fine-tuned model was tested on unseen logistics scenarios covering:
+## Reproduce the experiment
 
-- Shipment delays and customs
-- Inventory shortages
-- Replenishment and safety stock
-- Warehouse bottlenecks
-- Carrier performance
-- Inventory discrepancies
-
-**Evaluation metric:** Keyword coverage / domain relevance  
-**Average keyword coverage:** `45.83%`
-
-## Output
-
-The trained **LoRA adapter and tokenizer** were saved locally in `lora_model/`.
-
-## Tech Stack
-
-`Python` · `PyTorch` · `Hugging Face Transformers` · `TRL` · `PEFT` · `LoRA` · `Unsloth` · `Qwen2.5-7B`
+Open the Colab link above, select a T4 GPU and run all 12 code cells. The notebook generates and checks the data, scores the untuned model, trains the adapter, evaluates both models and exports a ZIP. The final archive includes the adapter weights, tokenizer, environment versions, predictions and chart. The results above are from the completed run on the recorded model revision.

@@ -1,0 +1,22 @@
+{
+  "model": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+  "revision": "bdd404162d94997f390efbfa660eb3f21cbbc81d",
+  "gpu": "Tesla T4",
+  "seed": 4317,
+  "trainable_parameters": 40370176,
+  "total_parameters": 7655986688,
+  "max_sequence_seen": 295,
+  "rank": 16,
+  "alpha": 16,
+  "effective_batch": 8,
+  "microbatch": 2,
+  "epochs": 1,
+  "train_cases": 1800,
+  "validation_cases": 100,
+  "test_cases": 100,
+  "selected_step": 225,
+  "best_validation_loss": 0.019239519670657304,
+  "last_step_training_loss": 0.03646566718816757,
+  "training_seconds": 1538.27,
+  "peak_reserved_training_GiB": 6.414
+}
