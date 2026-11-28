@@ -4,6 +4,51 @@ Can a small adapter help Qwen interpret shipment records and inventory decisions
 
 [Open the notebook in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb) · [Browse the notebook on GitHub](Logistics_Domain_LoRA_Fine_Tuning.ipynb) · [View the paired predictions](results/predictions.jsonl)
 
+## Try the demo
+
+Pick a case to see how the trained assistant answered a real test prompt from the synthetic benchmark. The questions below are shortened for readability. The model explanations and grades come from the completed run.
+
+<details>
+<summary>Shipment delay</summary>
+
+A shipment promised on February 15 arrived on February 17. An incomplete document pack blocked filing. What caused the delay, and how late was it?
+
+**Saved model answer** · Delivery was 2 days after promise. Missing paperwork prevented timely clearance.
+
+**Reference** · Delivery was 2 days after promise. Missing paperwork prevented timely clearance.
+
+**Field score** · Correct
+
+</details>
+
+<details>
+<summary>Inventory count</summary>
+
+The warehouse counts 1,168 units. Its system shows 1,161 at the same cutoff. What variance should the supervisor record?
+
+**Saved model answer** · 1168 − 1161 = 7 units. The count alone cannot establish a cause.
+
+**Reference** · 1168 − 1161 = 7 units. The count alone cannot establish a cause.
+
+**Field score** · Correct
+
+</details>
+
+<details>
+<summary>Delivery ETA</summary>
+
+At 17:15 the driver has 255 minutes of driving and 30 minutes of dwell time left. When should dispatch expect delivery?
+
+**Saved model answer** · 255 + 30 = 285 minutes after 2026-01-12 17:15, giving 2026-01-12 21:15.
+
+**Reference** · 255 + 30 = 285 minutes after 2026-01-12 17:15, giving 2026-01-12 22:00.
+
+**Field score** · Partly correct
+
+</details>
+
+[Open the interactive case explorer in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb#scrollTo=logistics-demo). Run only the final cell. The explorer uses saved responses and works on a CPU. For fresh model output, use the logistics question cell in a trained GPU session.
+
 ## What the assistant does
 
 A dispatcher supplies a record and an operating rule. The assistant returns two decision fields and a short explanation. For example, a shipment promised on February 15 arrived on February 17. The exception log recorded missing documents. Both models correctly identified the paperwork issue and the two-day delay.
@@ -40,4 +85,4 @@ The notebook generates 2,000 fictional records across shipment delays, arrival v
 
 ## Reproduce the experiment
 
-Open the Colab link above, select a T4 GPU and run all 12 code cells. The notebook generates and checks the data, scores the untuned model, trains the adapter, evaluates both models and exports a ZIP. The final archive includes the adapter weights, tokenizer, environment versions, predictions and chart. The results above are from the completed run on the recorded model revision.
+Open the Colab link above, select a T4 GPU and run the 12 experiment cells. The notebook generates and checks the data, scores the untuned model, trains the adapter, evaluates both models and exports a ZIP. The final archive includes the adapter weights, tokenizer, environment versions, predictions and chart. The results above are from the completed run on the recorded model revision.
