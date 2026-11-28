@@ -6,9 +6,11 @@ A dispatcher sees a failed delivery and an unconfirmed receiving appointment. Wh
 
 ## Try the demo
 
-[Open the demo in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb#scrollTo=logistics-demo) · [Download the offline browser demo](https://github.com/ajstyle920/Generative-AI-Vision-Internship-IIITH/raw/refs/heads/main/Assignments/Assignment-02/demo/logistics.html?download=1)
+[Open the demo in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb#scrollTo=logistics-demo) · [Download the offline demo (.zip)](https://github.com/ajstyle920/Generative-AI-Vision-Internship-IIITH/raw/refs/heads/main/Assignments/Assignment-02/demo/Logistics-Demo.zip)
 
-In Colab, run the final cell once. Or download the HTML file and open it in your browser. Pick a task and a shipment to see the facts, the model's saved decision and the fields it got right. You can explore all 100 cases on CPU. To ask a new question, open the demo in a GPU session that has already run the training and inference cells.
+Unzip **Logistics-Demo.zip** and double-click **Logistics-Demo.html**. Pick any of the 100 saved cases to compare the original and fine-tuned answers to the same question. Once downloaded, the demo works offline without a GPU.
+
+In Colab, run the final cell once to browse the saved cases. To ask a new question, use a GPU session with the trained model loaded.
 
 ## What changed after fine-tuning?
 
