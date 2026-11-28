@@ -20,7 +20,7 @@ The final workflow was configured and tested with **SDXL Turbo** for higher-qual
 
 Fine-tuned **Qwen2.5-7B-Instruct** with 4-bit QLoRA on 1,800 synthetic logistics cases. On 100 held-out cases, fully correct structured answers increased from **33 to 65**. The assignment includes the runnable notebook, paired predictions and a task-by-task breakdown.
 
-[View Assignment 02](Assignments/Assignment-02/)
+[View Assignment 02](Assignments/Assignment-02/) · [Try the logistics demo](Assignments/Assignment-02/#try-the-demo)
 
 ## Technical Areas
 
