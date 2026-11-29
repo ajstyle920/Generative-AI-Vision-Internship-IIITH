@@ -20,7 +20,7 @@ The final workflow was configured and tested with **SDXL Turbo** for higher-qual
 
 Fine-tuned **Qwen2.5-7B-Instruct** with 4-bit QLoRA on 1,800 synthetic logistics cases. On 100 held-out cases, fully correct structured answers increased from **33 to 65**. The assignment includes the runnable notebook, paired predictions and a task-by-task breakdown.
 
-[View Assignment 02](Assignments/Assignment-02/) · [Try the logistics demo](Assignments/Assignment-02/#try-the-demo)
+[View Assignment 02](Assignments/Assignment-02/) · [Try the demo in Colab](https://colab.research.google.com/github/ajstyle920/Generative-AI-Vision-Internship-IIITH/blob/main/Assignments/Assignment-02/Logistics_Domain_LoRA_Fine_Tuning.ipynb#scrollTo=logistics-demo) · [Download the offline demo (.zip)](https://github.com/ajstyle920/Generative-AI-Vision-Internship-IIITH/raw/refs/heads/main/Assignments/Assignment-02/demo/Logistics-Demo.zip)
 
 ## Technical Areas
 
@@ -51,6 +51,7 @@ Generative-AI-Vision-Internship-IIITH/
 │   │
 │   └── Assignment-02/
 │       ├── Logistics_Domain_LoRA_Fine_Tuning.ipynb
+│       ├── demo/
 │       ├── results/
 │       └── README.md
 │
